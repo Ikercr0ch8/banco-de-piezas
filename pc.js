@@ -21,12 +21,42 @@ function editor(){const type=$('#type').value,row=models()[$('#model').value]||[
  ['Nombre','Precio €',...schemas[type]].forEach((key,i)=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=key;
  input.required=true;if(i===1||/ W$| mm$| GB$|^Hz$/.test(key)){input.type='number';input.min=i===1?'0':'1';input.step='any'}input.value=row[i]??'';label.append(input);form.append(label)});
  const b=document.createElement('button');b.textContent='Añadir a mi configuración';form.append(b);compare()}
-function compare(){const type=$('#type').value,labels=['Nombre','Precio €',...schemas[type]],second=models()[$('#compare').value];$('#comparison').replaceChildren();if(!second)return;
- const table=document.createElement('table');[...$('#part').querySelectorAll('input')].forEach((inp,i)=>{const row=table.insertRow();for(const v of [labels[i],inp.value,second[i]])row.insertCell().textContent=v});$('#comparison').append(table)}
+function comparisonCard(values, label, fields){
+ const card=document.createElement('article');
+ const caption=document.createElement('p');
+ const title=document.createElement('h3');
+ const price=document.createElement('strong');
+ const specs=document.createElement('dl');
+ caption.className='model-label';
+ caption.textContent=label;
+ title.textContent=values[0]||'Modelo sin nombre';
+ price.className='price';
+ price.textContent=values[1]===''?'Precio pendiente':euro.format(Number(values[1]));
+ fields.forEach((field,i)=>{
+  const name=document.createElement('dt');
+  const value=document.createElement('dd');
+  name.textContent=field;
+  value.textContent=values[i+2] === '' ? '—' : values[i+2] ?? '—';
+  specs.append(name,value);
+ });
+ card.append(caption,title,price,specs);
+ return card;
+}
+const euro=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+function compare(){
+ const fields=schemas[$('#type').value];
+ const second=models()[$('#compare').value];
+ const first=[...$('#part').querySelectorAll('input')].map(input=>input.value);
+ $('#compare').disabled=!second;
+ const alternative=second
+  ? comparisonCard(second,'Segundo modelo',fields)
+  : Object.assign(document.createElement('p'),{className:'empty',textContent:'Añade un modelo de este tipo para poder compararlo.'});
+ $('#comparison').replaceChildren(comparisonCard(first,'Modelo en edición',fields),alternative);
+}
 $('#type').onchange=refresh;$('#model').onchange=editor;$('#compare').onchange=compare;$('#part').oninput=compare;
 $('#part').onsubmit=e=>{e.preventDefault();parts.push({type:$('#type').value,values:[...e.target.querySelectorAll('input')].map(i=>i.value.trim())});update();refresh()};
 function update(){localStorage.setItem('banco.v1',JSON.stringify(parts));const root=$('#build');root.replaceChildren();
- parts.forEach(({type,values},i)=>{const p=document.createElement('p'),b=document.createElement('button');p.textContent=type+' · '+values.join(' / ')+' ';b.textContent='Quitar';b.onclick=()=>{parts.splice(i,1);update();refresh()};p.append(b);root.append(p)});
+ parts.forEach(({type,values},i)=>{const p=document.createElement('p'),b=document.createElement('button');const name=document.createElement('span');name.textContent=type+' · '+values.join(' / ');b.textContent='Quitar';b.onclick=()=>{parts.splice(i,1);update();refresh()};p.append(name,b);root.append(p)});
  const get=t=>parts.find(p=>p.type===t)?.values;
  const cpu=get('CPU'),mb=get('Placa'),box=get('Caja'),psu=get('Fuente');const issues=[];
  const list=x=>x.toUpperCase().split(',').map(s=>s.trim());
