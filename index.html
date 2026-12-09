@@ -1,1 +1,59 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="base.css"><title>Banco de piezas</title><h1>Banco de piezas</h1><p>Precios orientativos editables en euros. Añade componentes del catálogo o introduce tus propias especificaciones.</p><section><label>Tipo<select id="type"></select></label><label>Modelo<select id="model"></select></label><form id="part"></form></section><section><h2>Configuración</h2><div id="build"></div><output id="report"></output><button id="print">Imprimir / PDF</button><button id="csv">Descargar CSV</button></section><section><h2>Comparar modelos</h2><label>Segundo modelo del mismo tipo<select id="compare"></select></label><div id="comparison"></div></section><section><h2>Límite de rendimiento</h2><p>Introduce tiempos de CPU y GPU medidos en el mismo juego, escena, resolución y ajustes. El resultado estima el límite en régimen estable.</p><label>CPU (ms/frame)<input type="number" step=".1" min=".1" id="cpu"></label><label>GPU (ms/frame)<input type="number" step=".1" min=".1" id="gpu"></label><output id="fps"></output></section><script src="pc.js"></script></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="base.css">
+  <title>Banco de piezas</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./">Banco de piezas</a>
+      <nav aria-label="Secciones">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#configuracion">Mi configuración</a>
+        <a href="#rendimiento">Rendimiento</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <h1 id="catalogo">Configurador de PC</h1>
+    <p class="intro">Compara componentes del catálogo o añade tus propias piezas. Los precios en euros son orientativos y editables.</p>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">Elegir componente</h2>
+        <label>Tipo<select id="type"></select></label>
+        <label>Modelo<select id="model"></select></label>
+        <form id="part"></form>
+      </section>
+      <section class="panel comparison" aria-labelledby="compare-heading">
+        <div class="section-header">
+          <h2 id="compare-heading">Comparar modelos</h2>
+          <label>Segundo modelo del mismo tipo<select id="compare"></select></label>
+        </div>
+        <div class="compare-grid" id="comparison"></div>
+      </section>
+      <section class="panel" id="configuracion">
+        <h2>Mi configuración</h2>
+        <div id="build"></div>
+        <output id="report"></output>
+        <div class="actions">
+          <button id="print">Imprimir / PDF</button>
+          <button id="csv">Descargar CSV</button>
+        </div>
+      </section>
+      <section class="panel" id="rendimiento">
+        <h2>Límite de rendimiento</h2>
+        <p>Introduce tiempos de CPU y GPU medidos en el mismo juego, escena, resolución y ajustes. El resultado estima el límite en régimen estable.</p>
+        <div class="measurements">
+          <label>CPU (ms/frame)<input type="number" step=".1" min=".1" id="cpu"></label>
+          <label>GPU (ms/frame)<input type="number" step=".1" min=".1" id="gpu"></label>
+        </div>
+        <output id="fps"></output>
+      </section>
+    </div>
+  </main>
+  <script src="pc.js"></script>
+</body>
+</html>
